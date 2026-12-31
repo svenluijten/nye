@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path fill="#18243a" d="M0 0h32v32H0z"/>
+    <!-- Stepped gable, with a pale coping on each step -->
+    <path fill="#f1e7da" d="M10 6h6v4h2v4h2v4h2v14H4V18h2v-4h2v-4h2z"/>
+    <path fill="#a14a32" d="M10 8h6v4h2v4h2v4h2v12H4V20h2v-4h2v-4h2z"/>
+    <!-- Lit window -->
+    <path fill="#ffd98a" d="M8 16h4v4H8zM14 16h4v4h-4zM8 22h4v6H8zM14 22h4v6h-4z"/>
+    <!-- Firework -->
+    <path fill="#fff3d2" d="M24 8h2v2h-2z"/>
+    <path fill="#ffb46b" d="M22 6h2v2h-2zM26 6h2v2h-2zM22 10h2v2h-2zM26 10h2v2h-2z"/>
+    <path fill="#6fd6c4" d="M24 4h2v2h-2zM24 12h2v2h-2zM20 8h2v2h-2zM28 8h2v2h-2z"/>
+  </g>
+</svg>
