@@ -329,7 +329,7 @@ function gapFor(k) {
 
 /* ---------- Things that happen now and then ---------- */
 const soon = {dog: rnd(200, 320), plane: rnd(120, 260), star: rnd(90, 240), bike: rnd(50, 130), home: 20, boat: rnd(30, 80), birds: rnd(15, 50), folk: 3};
-let dogWalk = null, ears = null, earT = 15, earRest = 0, cup = 0, cupT = 0, plane = null, star = null, bike = null, swarm = null, boat = null, birds = null, folk = [], off = {}, hourDone = -1;
+let dogWalk = null, ears = null, earT = 15, earRest = 0, cup = 0, cupT = 0, plane = null, star = null, bike = null, swarm = null, boat = null, sail = -1, birds = null, folk = [], off = {}, hourDone = -1;
 const tv = Math.floor(WIN.length * .37);
 const START = {
   boom() { launch(1); },
@@ -341,7 +341,7 @@ const START = {
     const dark = Object.keys(off), lit = WIN.map((_, i) => i).filter(i => i !== tv && !off[i]);
     if (dark.length && (dark.length > 8 || Math.random() < dark.length / WIN.length)) delete off[dark[Math.floor(Math.random() * dark.length)]]; else off[lit[Math.floor(Math.random() * lit.length)]] = 1;
   },
-  boat() { const d = Math.random() < .5 ? 1 : -1; boat = boat || {d: d, x: d > 0 ? -120 : 2040, t: 0}; },
+  boat() { if (boat) return; sail = -sail; boat = {d: sail, x: sail > 0 ? -120 : 2040, t: 0}; },      // there and back again
   birds() {
     const d = Math.random() < .5 ? 1 : -1, n = Math.floor(rnd(7, 13));
     birds = birds || {d: d, x: d > 0 ? 60 : 1860, y: rnd(150, 250), t: 0, p: Array.from({length: n}, (_, i) => { const row = Math.ceil(i / 2); return {x: -row * 27 + rnd(-4, 4), y: row * (i % 2 ? -10 : 13) + rnd(-3, 3), a: rnd(0, TAU)}; })};
