@@ -151,6 +151,8 @@ async function getWx() {
 
 /* ---------- Pictures (rendered in 3D for this page) ---------- */
 const SRC = {town0: '/images/town0.webp', town1: '/images/town1.webp', glow: '/images/glow.jpg', room: '/images/room.webp', things: '/images/things.webp', clouds: '/images/clouds.webp', nap: '/images/nap.webp', dog: '/images/dog.webp', glass: '/images/glass.webp'};
+// Everything but the cabins of the two houseboats, which stand in front of the quay.
+const BEHIND = new Path2D('M0 0H1920V1080H0ZM256 709V707L266 701H489L481 707V740H265V709ZM1601 702H1920V745H1610V706Z');
 const WIN = [[238.9, 546.0, 270.7, 595.6], [238.9, 478.1, 270.7, 522.1], [159.6, 621.1, 224.1, 677.8], [362.0, 434.8, 386.2, 467.5], [316.5, 501.6, 348.4, 538.7], [399.8, 501.6, 431.6, 538.7], [528.7, 565.5, 560.5, 595.7], [705.4, 552.5, 737.2, 595.7], [705.4, 489.4, 737.2, 532.6], [712.3, 621.3, 788.1, 678.1], [882.6, 457.4, 906.7, 490.1], [837.3, 569.8, 869.1, 595.7], [920.2, 569.8, 951.9, 595.7], [833.3, 621.2, 902.9, 677.9], [1057.8, 439.9, 1081.9, 472.5], [992.4, 561.1, 1024.2, 595.7], [1115.5, 561.1, 1147.3, 595.7], [992.4, 506.6, 1024.2, 541.2], [1115.5, 506.6, 1147.3, 541.2], [1060.6, 621.2, 1138.2, 678.0], [1229.1, 389.7, 1255.7, 417.7], [1433.3, 552.1, 1465.1, 595.7], [1354.0, 488.7, 1385.8, 532.3], [1433.3, 488.7, 1465.1, 532.3], [1401.6, 621.2, 1468.2, 677.9], [1514.1, 563.8, 1545.9, 595.7], [1723.8, 430.2, 1750.5, 458.3], [1668.7, 554.0, 1700.6, 595.7], [1731.3, 492.4, 1763.1, 534.1]], FLAMES = [[1587.2, 785.7], [1676.2, 857.0], [1720.1, 939.5]], NAP = {cols: 4, w: 440, h: 300, x: 180, y: 776}, DOG = {k: .74, n: 16, cols: 4, w: 1152, h: 237}, CUP = {n: 18, cols: 3, w: 760, h: 420, x: 640, y: 656};
 const IM = {};
 const load = () => Promise.all(Object.keys(SRC).map(k => new Promise((ok, no) => { const i = new Image(); i.onload = ok; i.onerror = no; i.src = SRC[k]; IM[k] = i; })));
@@ -395,7 +397,7 @@ function street(dt) {
   for (const i in off) { const w = WIN[i]; g.fillStyle = 'rgba(9,10,14,.86)'; g.fillRect(w[0], w[1], w[2] - w[0], w[3] - w[1]); }
   const w = WIN[tv]; g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(80,120,255,' + (still ? .2 : .16 + .14 * Math.sin(T * 7) * Math.sin(T * 3.1) + .1 * Math.sin(T * 1.3)) + ')'; g.fillRect(w[0], w[1], w[2] - w[0], w[3] - w[1]); g.globalCompositeOperation = 'source-over';
   if (bike) {                                    // someone cycling home along the quay
-    const b = bike; b.t += dt; b.x += b.d * b.v * dt; g.save(); g.translate(b.x, QUAY + 1); g.scale(b.d, 1); g.strokeStyle = '#08080a'; g.fillStyle = '#08080a'; g.lineCap = 'round'; g.lineJoin = 'round';
+    const b = bike; b.t += dt; b.x += b.d * b.v * dt; g.save(); g.clip(BEHIND, 'evenodd'); g.translate(b.x, QUAY + 1); g.scale(b.d, 1); g.strokeStyle = '#08080a'; g.fillStyle = '#08080a'; g.lineCap = 'round'; g.lineJoin = 'round';
     const L = (p, wd) => { g.lineWidth = wd; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); };
     for (const x of [-17, 17]) { g.lineWidth = 1.5; g.beginPath(); g.arc(x, -11, 10.5, 0, TAU); g.stroke(); }
     L([[-17, -11], [-7, -27], [12, -26], [1, -11], [-17, -11]], 1.7); L([[1, -11], [-8, -31]], 1.7); L([[17, -11], [11, -35], [6, -36]], 1.7); L([[-12, -32], [-4, -32]], 3);
